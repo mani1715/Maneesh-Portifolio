@@ -2,9 +2,9 @@
 
 I’m looking for full-stack developer roles. I’ve launched two client applications and built an event gallery where guests can find their photos with a selfie. I’m studying AI and machine learning, with graduation expected in April 2027.
 
-[One-page portfolio (PDF)](public/maneesh-ettela-portfolio.pdf) · [Résumé (PDF)](public/maneesh-ettela-resume.pdf) · [Email me](mailto:ettelamaneesh@gmail.com)
+[Live portfolio](https://maneesh-portifolio-iota.vercel.app/) · [One-page portfolio (PDF)](public/maneesh-ettela-portfolio.pdf) · [Résumé (PDF)](public/maneesh-ettela-resume.pdf) · [Email me](mailto:ettelamaneesh@gmail.com)
 
-[![Portfolio homepage showing the interactive project deck](docs/portfolio.jpg)](docs/portfolio.jpg)
+[![Portfolio homepage showing the interactive project deck](docs/portfolio.jpg)](https://maneesh-portifolio-iota.vercel.app/)
 
 ## Selected work
 
