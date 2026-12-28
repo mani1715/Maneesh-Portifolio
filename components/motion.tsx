@@ -141,15 +141,22 @@ function Orbit() {
 }
 
 function ProjectDeck() {
-  const [index, setIndex] = useState(0);
+  const [{ index, direction }, setDeck] = useState({ index: 0, direction: 0 });
   const start = useRef<{x: number; y: number; time: number} | null>(null);
   const handledTouch = useRef(false);
   const project = projects[index];
   const phone = project.screenshots.find(shot => shot.format === 'mobile');
-  const select = (step: number) => setIndex(i => (i + step + projects.length) % projects.length);
+  const select = (step: 1 | -1) => setDeck(current => ({
+    index: (current.index + step + projects.length) % projects.length,
+    direction: step,
+  }));
+  // Retain the departing card for the transition. A quick reversal can then
+  // bring the same element back from its current position, without a timer.
+  const offsets = direction === 1 ? [2, 1, 0, -1] : direction === -1 ? [3, 2, 1, 0] : [2, 1, 0];
   return (
     <div
       className="deck"
+      data-direction={direction}
       role="region"
       aria-roledescription="carousel"
       aria-label="Featured projects"
@@ -192,10 +199,11 @@ function ProjectDeck() {
           onClick={e => {
             if (e.detail && handledTouch.current) e.preventDefault();
           }}>
-          {[2, 1, 0].map(offset => {
-            const card = projects[(index + offset) % projects.length];
+          {offsets.map(offset => {
+            const card = projects[(index + offset + projects.length) % projects.length];
+            const depth = offset === -1 ? 'exit-front' : offset === 3 ? 'exit-back' : `depth-${offset}`;
             return (
-              <div className={`hero-frame depth-${offset}`} key={card.slug} aria-hidden="true">
+              <div className={`hero-frame ${depth}`} key={card.slug} aria-hidden="true">
                 <div className="frame-bar">
                   <span className="window-dots"><i/><i/><i/></span>
                   {card.shortName}

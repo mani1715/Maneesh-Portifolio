@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Code2, Download, Globe2, MapPin } from 'lucide-react';
+import { ArrowUpRight, Code2, Download, Globe2, Mail, MapPin, Phone } from 'lucide-react';
 import { Hero, Motion } from './motion';
 import { projects, contact, type Project, type Shot } from '@/lib/portfolio-data';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -93,7 +93,10 @@ export function Footer() {
           <span className="footer-divider">/</span>
           <span className="footer-tagline">Guntur, India</span>
         </div>
-        <div className="footer-right">
+        <div className="footer-right flex flex-wrap items-center gap-x-7 gap-y-2">
+          <a className="back-to-top inline-flex items-center gap-1" href={contact.source} target="_blank" rel="noreferrer">
+            Portfolio source <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
           <a className="back-to-top" href="#main" aria-label="Back to top">
             Back to top ↑
           </a>
@@ -163,7 +166,7 @@ function Experience() {
             <span><time dateTime="2026-02">Feb 2026</time> – Present</span>
           </div>
           <p>
-            I worked with two clients from requirements through launch. I built the storefront and order dashboard for{' '}
+            I worked remotely with two clients from requirements through launch. I built the storefront and order dashboard for{' '}
             <Link href="/work/aishu-home-foods">Aishu Home Foods</Link> and a private client portal for{' '}
             <Link href="/work/metechq">Metechq</Link>.
           </p>
@@ -313,7 +316,7 @@ export default function Portfolio() {
                 {
                   idx: '03',
                   title: 'AI & cloud services',
-                  skills: ['AI engineering', 'Prompt engineering', 'Amazon Rekognition', 'Amazon S3', 'CloudFront'],
+                  skills: ['AI engineering', 'Prompt engineering', 'Amazon Rekognition', 'Amazon S3', 'CloudFront', 'Google Cloud Platform (GCP)', 'Hostinger', 'Vercel', 'Render'],
                 },
                 {
                   idx: '04',
@@ -369,8 +372,8 @@ export default function Portfolio() {
                     aria-label={`Send email to ${contact.email}`}
                   >
                     <div className="contact-action-header">
-                      <span className="contact-action-type">EMAIL DIRECTLY</span>
-                      <span className="contact-action-arrow">↗</span>
+                      <span className="contact-action-type inline-flex items-center gap-2"><Mail size={16} aria-hidden="true" /> Email</span>
+                      <ArrowUpRight className="contact-action-arrow" size={17} aria-hidden="true" />
                     </div>
                     <span className="contact-action-title">{contact.email}</span>
                     <span className="contact-action-sub">Open email client</span>
@@ -382,8 +385,8 @@ export default function Portfolio() {
                     aria-label={`Call ${contact.phoneDisplay}`}
                   >
                     <div className="contact-action-header">
-                      <span className="contact-action-type">PHONE</span>
-                      <span className="contact-action-arrow">↗</span>
+                      <span className="contact-action-type inline-flex items-center gap-2"><Phone size={16} aria-hidden="true" /> Phone</span>
+                      <ArrowUpRight className="contact-action-arrow" size={17} aria-hidden="true" />
                     </div>
                     <span className="contact-action-title">{contact.phoneDisplay}</span>
                     <span className="contact-action-sub">Call me</span>
@@ -397,8 +400,8 @@ export default function Portfolio() {
                     aria-label="View GitHub profile"
                   >
                     <div className="contact-action-header">
-                      <span className="contact-action-type">GITHUB PROFILE</span>
-                      <span className="contact-action-arrow">↗</span>
+                      <span className="contact-action-type inline-flex items-center gap-2"><Code2 size={16} aria-hidden="true" /> GitHub</span>
+                      <ArrowUpRight className="contact-action-arrow" size={17} aria-hidden="true" />
                     </div>
                     <span className="contact-action-title">github.com/mani1715</span>
                     <span className="contact-action-sub">Repositories & commits</span>

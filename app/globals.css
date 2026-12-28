@@ -497,7 +497,16 @@ a:focus-visible, button:focus-visible {
 }
 .depth-2 {
   transform: translate3d(21%,calc(-38% - var(--travel,0)*16%),-142px) rotateZ(8deg);
-  animation: deal .65s ease-out;
+}
+.hero-frame.exit-front, .hero-frame.exit-back {
+  opacity: 0;
+  transition: opacity .24s ease-out, transform .38s cubic-bezier(.25,.75,.35,1);
+}
+.hero-frame.exit-front {
+  transform: translate3d(-22%, 9%, 68px) rotateY(-12deg) rotateZ(-10deg);
+}
+.hero-frame.exit-back {
+  transform: translate3d(29%, -46%, -220px) rotateY(-12deg) rotateZ(13deg);
 }
 .frame-bar {
   display: flex;
@@ -562,7 +571,7 @@ a:focus-visible, button:focus-visible {
   from { opacity: 0; translate: 14% -10% -120px; rotate: y -19deg; }
 }
 @keyframes phone-in {
-  from { opacity: 0; translate: 22% 6% -45px; rotate: y 32deg; }
+  from { opacity: 0; translate: var(--phone-entry, 22%) 6% -45px; rotate: y var(--phone-turn, 32deg); }
 }
 @keyframes unstack {
   from { opacity: .12; translate: -10% 9% -130px; rotate: x 14deg; }
@@ -576,6 +585,25 @@ a:focus-visible, button:focus-visible {
   .hero .intro { animation-delay: .1s; }
   .hero .actions { animation-delay: .16s; }
   .scene { animation: unstack .85s cubic-bezier(.19,.86,.28,1) both; }
+  .deck[data-direction="0"] .depth-2 { animation: deal .65s ease-out; }
+  .deck[data-direction="-1"] .deck-phone { --phone-entry: -22%; --phone-turn: -32deg; }
+  /* Only animate cards entering the DOM. Existing cards keep their 3D path. */
+  @starting-style {
+    .deck[data-direction="-1"] .scene .depth-0 {
+      opacity: 0;
+      transform: translate3d(-22%, 9%, 68px) rotateY(-12deg) rotateZ(-10deg);
+    }
+    .deck[data-direction="1"] .depth-2 {
+      opacity: 0;
+      transform: translate3d(29%, -46%, -220px) rotateY(-12deg) rotateZ(13deg);
+    }
+  }
+  .hero .primary-button svg, .deck-controls button svg {
+    transition: transform .28s cubic-bezier(.2,.8,.25,1);
+  }
+  .hero .primary-button:is(:hover,:focus-visible) svg,
+  .deck-controls button:last-child:is(:hover,:focus-visible) svg { transform: translateX(3px); }
+  .deck-controls button:first-child:is(:hover,:focus-visible) svg { transform: translateX(-3px); }
 }
 /* Hero Bottom Ribbon */
 .hero-bottom {
@@ -1014,12 +1042,14 @@ a:focus-visible, button:focus-visible {
 
 .contact-actions-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   width: 100%;
 }
 
 .contact-action-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   padding: 22px 24px;
@@ -1027,10 +1057,10 @@ a:focus-visible, button:focus-visible {
   border: 1px solid var(--line);
   border-radius: 8px;
   text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform .25s ease-out, background-color .25s, border-color .25s, box-shadow .25s;
 }
 
-.contact-action-card:hover {
+.contact-action-card:hover, .contact-action-card:focus-visible {
   border-color: rgba(181, 154, 249, 0.45);
   background: var(--surface-hover);
   transform: translateY(-2px);
@@ -1058,7 +1088,7 @@ a:focus-visible, button:focus-visible {
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.contact-action-card:hover .contact-action-arrow {
+.contact-action-card:is(:hover, :focus-visible) .contact-action-arrow {
   color: var(--violet);
   transform: translate(2px, -2px);
 }
@@ -1069,8 +1099,33 @@ a:focus-visible, button:focus-visible {
   font-weight: 600;
   color: var(--ink);
   letter-spacing: -0.02em;
-  word-break: break-all;
+  overflow-wrap: anywhere;
   margin-bottom: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .contact-action-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(180px circle at calc(50% + var(--mx, 0) * 50%) calc(50% + var(--my, 0) * 50%), #b59af91c, transparent);
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  .contact-action-card:hover::before { opacity: 1; }
+}
+@media (max-width: 1023px) {
+  .contact-actions-grid { grid-template-columns: 1.18fr .86fr 1fr; gap: 12px; }
+  .contact-action-card { padding: 18px 16px; }
+  .contact-action-title { font-size: 16px; }
+}
+@media (max-width: 768px) {
+  .contact-actions-grid { grid-template-columns: 1fr; }
+  .contact-action-header { margin-bottom: 6px; }
+  .contact-section { padding: 64px 0 52px; }
+  .contact-heading { margin: 24px 0 30px; }
+  .contact-bottom { padding-top: 24px; }
 }
 
 .contact-action-sub {
@@ -1542,7 +1597,16 @@ a:focus-visible, button:focus-visible {
   width: auto;
   max-width: 100%;
 }
-.dialog-preview-wrapper .preview { animation: word-in .32s cubic-bezier(.19,.81,.28,1); }
+@keyframes gallery-open {
+  from { opacity: 0; transform: translate(-50%, -48%) perspective(1100px) rotateX(4deg) scale(.97); }
+}
+@keyframes image-in {
+  from { opacity: .25; transform: perspective(900px) translateZ(-42px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-dialog[data-state="open"] { animation: gallery-open .26s cubic-bezier(.19,.81,.28,1); }
+  .dialog-preview-wrapper .preview { animation: image-in .3s cubic-bezier(.19,.81,.28,1); }
+}
 
 .dialog-nav-arrow {
   position: absolute;
@@ -1804,11 +1868,13 @@ a:focus-visible, button:focus-visible {
 
   .socials-group {
     flex-wrap: wrap;
+    gap: 12px;
     width: 100%;
   }
 
   .social-link {
-    flex: 1 1 155px;
+    flex: 1 1 168px;
+    padding-inline: 10px;
     text-align: center;
   }
 
