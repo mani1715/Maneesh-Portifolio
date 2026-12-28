@@ -47,3 +47,6 @@ next-env.d.ts
 /.openai/hosting.json
 /scripts/capture-fullpage.mjs
 __pycache__/
+/PROJECT_CONTEXT.md
+/.openai/
+*.tsbuildinfo

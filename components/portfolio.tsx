@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Code2, Globe2, MapPin } from 'lucide-react';
 import { Hero, Motion } from './motion';
@@ -103,7 +104,7 @@ function Preview({ shot, eager = false }: { shot: Shot; eager?: boolean }) {
   const mobile = shot.format === 'mobile';
   return (
     <span className={mobile ? 'preview mobile-preview' : 'preview'}>
-      <img
+      <Image
         src={shot.src}
         alt={shot.alt}
         width={mobile ? 390 : 1600}
@@ -213,7 +214,7 @@ export default function Portfolio() {
             <h2>Behind the <em>work.</em></h2>
             <figure className="portrait" data-depth="photo">
               <div className="portrait-print">
-                <img src={contact.portrait} alt="Maneesh Ettela standing in a green hillside tea garden" width={1200} height={1600} loading="lazy" />
+                <Image src={contact.portrait} alt="Maneesh Ettela standing in a green hillside tea garden" width={1200} height={1600} loading="lazy" />
                 <figcaption>
                   <strong>{contact.name}</strong>
                   <span><MapPin size={14}/> Guntur, India</span>

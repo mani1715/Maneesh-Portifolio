@@ -12,30 +12,42 @@ My portfolio brings together five projects and 20 desktop and mobile screenshots
 | [Metechq for studios](https://studio-website-orcin-five.vercel.app/) | 13 photography website designs, live previews and downloadable shortlists | [GitHub](https://github.com/mani1715/studio-website) |
 | Interior Designer Platform | Studio discovery and a cabinet colour prototype in development | [GitHub](https://github.com/mani1715/Interior) |
 
+## Deploy on Vercel
+
+[Import the GitHub repository](https://vercel.com/new) `mani1715/Maneesh-Portifolio`. Use branch `main`, the repository root (`./`) and Node.js 24.x. No environment variables, API keys or database are required.
+
+[`vercel.json`](vercel.json) uses the **Other** preset for a static export. Leave the build settings at their repository defaults. Vercel installs with `npm ci`, runs `npm run build` and serves `out/`. The build script checks assets and adds a separate script policy to each HTML page. Keep the full build command in place.
+
+After deployment, open `/work/studio-website/` on the deployed domain, refresh, try the screenshot viewer and check the résumé link. Check the [Vercel configuration reference](https://vercel.com/docs/project-configuration/vercel-json) before changing hosting settings.
+
 ## Run locally
 
-Use Node.js 22.13 or newer and npm.
+Use Node.js 24.x and npm.
 
 ```sh
 npm ci
-npm run dev -- --host 127.0.0.1 --port 5187
+npm run dev -- --hostname 127.0.0.1 --port 5187
 ```
 
-Open [the portfolio](http://127.0.0.1:5187/) or go directly to [Metechq for studios](http://127.0.0.1:5187/work/studio-website).
+Open [the portfolio](http://127.0.0.1:5187/) or [Metechq for studios](http://127.0.0.1:5187/work/studio-website/).
 
-## Check and build
+## Verify the production build
+
+Stop the development server first. The checks cover lint, TypeScript and the production export. The preview at [localhost](http://127.0.0.1:5187/) applies the headers from `vercel.json`.
 
 ```sh
-node node_modules/typescript/bin/tsc --noEmit --incremental false
-npm run build
+npm audit
+npm run check
+npm start
 ```
 
 ## How it works
 
-React 19 and TypeScript run on Vinext and Vite 8. CSS perspective gives each project a stack of screens. Use the carousel controls, arrow keys or a horizontal swipe to browse the stack. Opening an image launches a Radix gallery. Escape closes it and returns focus to the original control. Reduced motion keeps navigation available with a static layout.
+Next.js 16 builds the React 19 and TypeScript pages into [static files](https://nextjs.org/docs/app/guides/static-exports). CSS perspective gives each project a stack of screens. Use the carousel controls, arrow keys or a horizontal swipe to browse the stack. Opening an image launches a Radix gallery. Escape closes it and returns focus to the original control. Reduced motion keeps navigation available with a static layout.
 
 - `app/` contains the home page, metadata, styling and `/work/[slug]` routes.
 - `components/motion.tsx` controls the project deck, pointer response and scroll effects.
 - `components/portfolio.tsx` contains navigation, project cards, the gallery, About and Contact.
 - `lib/portfolio-data.ts` holds project descriptions, links, captions, alt text and contact settings.
 - `public/` contains the portrait, public résumé and original project screenshots. Keep desktop and mobile shots in pairs in each `gallery()` call. The first pair appears on the home page.
+- `scripts/secure-export.mjs` rejects unlisted public files, verifies project routes and preloads, copies the font licenses and hashes inline scripts. Review the public asset list when adding a new file. Keep private documents and credentials outside `public/`.

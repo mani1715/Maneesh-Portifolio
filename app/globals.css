@@ -1,5 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
 
 @theme inline {
   --color-background: #0b0d12;
@@ -41,7 +42,7 @@ body {
   margin: 0;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'DM Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.65;
   overflow-x: hidden;
@@ -55,7 +56,7 @@ h1, h2, h3, h4, p {
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Space Grotesk Variable', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.04em;
@@ -130,7 +131,7 @@ a:focus-visible, button:focus-visible {
   z-index: 9999;
   background: var(--ink);
   color: var(--bg);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans Variable', sans-serif;
   font-size: 14px;
   font-weight: 700;
   border-radius: 6px;
@@ -157,7 +158,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .wordmark {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk Variable', sans-serif;
   font-size: 26px;
   font-weight: 600;
   letter-spacing: -0.05em;
@@ -1040,7 +1041,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .contact-action-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk Variable', sans-serif;
   font-size: 17px;
   font-weight: 600;
   color: var(--ink);
@@ -1447,7 +1448,26 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Accessible Gallery Modal Dialog */
+.gallery-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+}
+.gallery-close:hover { background: var(--surface); color: var(--violet); }
+
 .gallery-dialog {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  z-index: 51;
+  width: 100%;
+  border-radius: 12px;
   background: rgba(11, 13, 18, 0.98) !important;
   border: 1px solid var(--line-strong) !important;
   max-width: min(1080px, calc(100vw - 32px)) !important;

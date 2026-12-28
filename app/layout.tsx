@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import '@fontsource-variable/dm-sans/standard.css';
+import '@fontsource-variable/space-grotesk';
 import './globals.css';
 import { contact } from '@/lib/portfolio-data';
 
@@ -10,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
@@ -200,13 +201,13 @@ function ProjectDeck() {
                   {card.shortName}
                   {offset === 0 && <ArrowUpRight size={14}/>}
                 </div>
-                <img className="frame-screen" src={card.cover.src} alt="" width={1600} height={1000} fetchPriority={offset ? 'low' : 'high'} />
+                <Image className="frame-screen" src={card.cover.src} alt="" width={1600} height={1000} loading="eager" fetchPriority={offset ? 'low' : 'high'} />
               </div>
             );
           })}
           {phone && (
             <div className="deck-phone" key={phone.src}>
-              <img src={phone.src} alt="" width={390} height={844} />
+              <Image src={phone.src} loading="eager" alt="" width={390} height={844} />
             </div>
           )}
         </Link>
