@@ -1,0 +1,17 @@
+import type { Metadata } from 'next';
+import './globals.css';
+import { contact } from '@/lib/portfolio-data';
+
+export const metadata: Metadata = {
+  title: `${contact.name} — ${contact.role}`,
+  description: 'Full-stack developer building client websites and digital products with React, TypeScript, Tailwind CSS, Python, FastAPI, and PostgreSQL.',
+  icons: { icon: '/favicon.svg' }
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
