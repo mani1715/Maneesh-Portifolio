@@ -9,6 +9,8 @@ export type Project = {
   shortName: string;
   category: string;
   summary: string;
+  contribution: string;
+  highlights: string[];
   color: string;
   ink: string;
   status: string;
@@ -16,10 +18,10 @@ export type Project = {
   audience: string;
   workflows: (string | WorkflowItem)[];
   planned?: string[];
-  role: string | null;
+  role: string;
   technologies: string[];
-  decisions: string | null;
-  results: string | null;
+  decisions: string;
+  results: string;
   live: string | null;
   source: string;
   cover: Shot;
@@ -40,6 +42,7 @@ export const contact = {
   github: 'https://github.com/mani1715',
   linkedin: '', // Unconfigured: awaiting verified profile URL
   resume: '/maneesh-ettela-resume.pdf',
+  portfolio: '/maneesh-ettela-portfolio.pdf',
   degree: 'B.Tech in Artificial Intelligence and Machine Learning',
   college: 'Vasireddy Venkatadri Institute of Technology, Guntur',
   graduation: 'Expected April 2027',
@@ -63,9 +66,11 @@ export const projects: Project[] = [
     shortName: 'MAJA + Pixora',
     category: 'Own startup',
     summary: 'Digital invitations and event galleries where guests can find their photos with a selfie.',
+    contribution: 'I built a gallery where guests can find their event photos with a selfie. A background worker handles matching while guests browse.',
+    highlights: ['React', 'FastAPI', 'Redis', 'Amazon Rekognition'],
     color: '#292039',
     ink: '#d5bff9',
-    status: 'Completed',
+    status: 'Live product',
     overview: 'A photographer might deliver thousands of pictures from one wedding. With Pixora, guests can scan an event QR code and use a selfie to find their pictures. MAJA Invites lets hosts design and share themed invitations for the same celebration.',
     audience: 'Hosts sharing invitations, guests looking for their photos and photographers publishing galleries.',
     workflows: [
@@ -113,9 +118,11 @@ export const projects: Project[] = [
     shortName: 'Aishu Home Foods',
     category: 'Client project',
     summary: 'An online store for Andhra specialities with weight-based prices, order tracking and a staff dashboard.',
+    contribution: 'I built the store and staff dashboard. At checkout, one database transaction validates prices, applies discounts and updates stock.',
+    highlights: ['React', 'TypeScript', 'PostgreSQL', 'Supabase'],
     color: '#25372e',
     ink: '#c3d8b6',
-    status: 'Completed',
+    status: 'Live store · Payments in test mode',
     overview: 'Aishu Foods sells pickles, spice powders and sweets in multiple pack sizes. Customers can choose a weight, see the matching price and track an order. Staff manage products, stock and promotions in one place.',
     audience: 'Customers shopping for homemade foods and the staff responsible for pricing, stock and fulfilment.',
     workflows: [
@@ -159,9 +166,11 @@ export const projects: Project[] = [
     shortName: 'Metechq',
     category: 'Freelance project',
     summary: 'An agency website with service estimates, consultation booking and a private workspace for each client.',
+    contribution: 'I built a booking system and client portal. Project permissions control which files, tasks and conversations each client can access.',
+    highlights: ['React', 'FastAPI', 'MongoDB', 'JWT'],
     color: '#233039',
     ink: '#b9d6e6',
-    status: 'Completed',
+    status: 'Live website',
     overview: 'Prospective clients can search completed work, estimate a service and book a consultation. The team receives enquiries in a staff inbox. After a project starts, clients can follow milestones, share files and discuss work in a private portal.',
     audience: 'People comparing services, clients following a project and the agency team delivering it.',
     workflows: [
@@ -203,6 +212,8 @@ export const projects: Project[] = [
     shortName: 'Metechq for studios',
     category: 'Photography websites',
     summary: 'A collection of 13 live website designs that photographers can compare, shortlist and use to request a quote.',
+    contribution: 'I published 13 photography website designs with live previews and built a shortlist that photographers can download to request a quote.',
+    highlights: ['JavaScript', 'Node.js', 'SQLite', 'Sharp'],
     color: '#30272b',
     ink: '#f5c7b2',
     status: 'Published',
@@ -233,6 +244,8 @@ export const projects: Project[] = [
     shortName: 'Interior Design',
     category: 'Own product',
     summary: 'A searchable studio directory with room-by-room portfolios and a prototype for previewing cabinet colours.',
+    contribution: 'I built studio search and reviews, separated studio records with database permissions and prototyped a cabinet colour editor.',
+    highlights: ['Next.js', 'Java', 'Spring Boot', 'PostgreSQL'],
     color: '#39332c',
     ink: '#e4cdb3',
     status: 'In development',

@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileText } from 'lucide-react';
 import { contact, projects } from '@/lib/portfolio-data';
 
 const limit = (n: number) => Math.max(-1, Math.min(1, n));
@@ -229,14 +229,17 @@ export function Hero() {
     <>
       <section className="container hero">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="dot" />{contact.role}</div>
+          <div className="eyebrow"><span className="dot" />Open to full-stack developer roles</div>
           <h1><span>Maneesh</span> <em>Ettela.</em></h1>
           <p className="intro">
-            I build online stores, client portals and AI-powered photo galleries with React, Python and Java.
+            I’ve launched two client apps and built a tool that helps wedding guests find their photos with a selfie.
           </p>
+          <p className="hero-education">B.Tech in AI &amp; ML <span aria-hidden="true">·</span> {contact.graduation}</p>
           <div className="actions">
             <a className="button primary-button" href="#work">Explore my work <ArrowRight size={17}/></a>
-            <a className="text-link" href="#contact">Contact me</a>
+            <a className="text-link" href={contact.resume} target="_blank" rel="noreferrer">
+              <FileText size={16} aria-hidden="true" /> View résumé
+            </a>
           </div>
         </div>
         <ProjectDeck />
@@ -245,7 +248,7 @@ export function Hero() {
         <div className="stack-strip">
           <span className="stack-label">Core stack</span>
           <div className="stack-pills">
-            {['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL'].map(skill => <span key={skill}>{skill}</span>)}
+            {['React', 'TypeScript', 'Python', 'FastAPI', 'Java', 'PostgreSQL'].map(skill => <span key={skill}>{skill}</span>)}
           </div>
         </div>
         <span className="hero-location">Guntur, Andhra Pradesh · India</span>

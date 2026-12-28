@@ -1,8 +1,14 @@
 # Maneesh Ettela — Full-stack developer
 
+I’m looking for full-stack developer roles. I’ve launched two client applications and built an event gallery where guests can find their photos with a selfie. I’m studying AI and machine learning, with graduation expected in April 2027.
+
+[One-page portfolio (PDF)](public/maneesh-ettela-portfolio.pdf) · [Résumé (PDF)](public/maneesh-ettela-resume.pdf) · [Email me](mailto:ettelamaneesh@gmail.com)
+
 [![Portfolio homepage showing the interactive project deck](docs/portfolio.jpg)](docs/portfolio.jpg)
 
-My portfolio brings together five projects and 20 desktop and mobile screenshots. Each case study covers the problem, what I built, the engineering decisions and what is still in development.
+## Selected work
+
+The site includes 20 desktop and mobile screenshots. Each case study covers the problem, what I built, the engineering decisions and what is still in development.
 
 | Project | Case study | Source |
 | --- | --- | --- |
@@ -49,5 +55,5 @@ Next.js 16 builds the React 19 and TypeScript pages into [static files](https://
 - `components/motion.tsx` controls the project deck, pointer response and scroll effects.
 - `components/portfolio.tsx` contains navigation, project cards, the gallery, About and Contact.
 - `lib/portfolio-data.ts` holds project descriptions, links, captions, alt text and contact settings.
-- `public/` contains the portrait, public résumé and original project screenshots. Keep desktop and mobile shots in pairs in each `gallery()` call. The first pair appears on the home page.
+- `public/` contains the portrait, one-page portfolio, public résumé and original project screenshots. Keep desktop and mobile shots in pairs in each `gallery()` call. The first pair appears on the home page. Review the PDFs whenever project links or experience change.
 - `scripts/secure-export.mjs` rejects unlisted public files, verifies project routes and preloads, copies the font licenses and hashes inline scripts. Review the public asset list when adding a new file. Keep private documents and credentials outside `public/`.

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Code2, Globe2, MapPin } from 'lucide-react';
+import { ArrowUpRight, Code2, Download, Globe2, MapPin } from 'lucide-react';
 import { Hero, Motion } from './motion';
 import { projects, contact, type Project, type Shot } from '@/lib/portfolio-data';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -51,6 +51,9 @@ export function Header() {
             className={`nav-links ${open ? 'is-open' : ''}`}
             aria-label="Main navigation"
           >
+            <Link href="/#experience" onClick={() => setOpen(false)}>
+              Experience
+            </Link>
             <Link href="/#work" onClick={() => setOpen(false)}>
               Work
             </Link>
@@ -72,7 +75,7 @@ export function Header() {
               href="/#contact"
               onClick={() => setOpen(false)}
             >
-              Let’s talk
+              Contact me
             </Link>
           </nav>
         </div>
@@ -144,6 +147,43 @@ function ProjectLinks({ project }: { project: Project }) {
   );
 }
 
+function Experience() {
+  return (
+    <section className="container experience" id="experience" aria-labelledby="experience-title">
+      <div className="experience-heading">
+        <h2 id="experience-title">Experience<span>.</span></h2>
+        <a className="text-link" href={contact.portfolio} download="Maneesh-Ettela-Portfolio.pdf">
+          <Download size={16} aria-hidden="true" /> One-page portfolio (PDF)
+        </a>
+      </div>
+      <div className="experience-history">
+        <article>
+          <div className="experience-title">
+            <h3>Freelance full-stack developer</h3>
+            <span><time dateTime="2026-02">Feb 2026</time> – Present</span>
+          </div>
+          <p>
+            I worked with two clients from requirements through launch. I built the storefront and order dashboard for{' '}
+            <Link href="/work/aishu-home-foods">Aishu Home Foods</Link> and a private client portal for{' '}
+            <Link href="/work/metechq">Metechq</Link>.
+          </p>
+        </article>
+        <article>
+          <div className="experience-title">
+            <h3>Independent projects</h3>
+            <span><time dateTime="2025-10">Oct 2025</time> – Present</span>
+          </div>
+          <p>
+            I built a photo search service with FastAPI and Amazon Rekognition for{' '}
+            <Link href="/work/maja-pixora">MAJA Invites + Pixora</Link>. I’m also building a{' '}
+            <Link href="/work/interior-designer">studio directory</Link> with Spring Boot and PostgreSQL.
+          </p>
+        </article>
+      </div>
+    </section>
+  );
+}
+
 function ProjectCard({
   project,
   index,
@@ -171,7 +211,10 @@ function ProjectCard({
           <h3>
             <Link href={`/work/${project.slug}`}>{project.name}</Link>
           </h3>
-          <p>{project.summary}</p>
+          <p>{project.contribution}</p>
+          <ul className="project-tools" aria-label="Key technologies">
+            {project.highlights.map(tool => <li key={tool}>{tool}</li>)}
+          </ul>
           <ProjectLinks project={project} />
         </div>
         <Link
@@ -192,6 +235,7 @@ export default function Portfolio() {
       <Header />
       <main id="main">
         <Hero />
+        <Experience />
 
         <section className="container work-section" id="work">
           <div className="section-heading reveal">
@@ -199,7 +243,7 @@ export default function Portfolio() {
               <span className="eyebrow">Portfolio</span>
               <h2>Selected work.</h2>
             </div>
-            <p>Five projects, from a family food store to tools for photography studios.</p>
+            <p>Each case study includes screenshots, my contribution and the engineering decisions behind it.</p>
           </div>
           <div className="featured-projects">
             {projects.map((project, index) => (
@@ -248,13 +292,12 @@ export default function Portfolio() {
 
           <div className="about-copy reveal">
             <p className="about-lead">
-              I’m {contact.name}, a {contact.role.toLowerCase()} building client websites and my own digital products.
+              I’m studying artificial intelligence and machine learning in Guntur, India. I build web applications with React, Python and Java.
             </p>
             <p>
-              I’ve launched two web applications for clients since I started freelancing in February 2026. At Aishu Home Foods, I fixed sign-in, payment and stock issues during checkout testing. At Metechq, I built separate workspaces for clients and staff to share files and track milestones.
+              I like working on the parts of a product people notice when something goes wrong. At Aishu Home Foods, I tested checkout from sign-in through order processing and fixed errors in payments and stock updates.
             </p>
 
-            <p>I’m based in Guntur, Andhra Pradesh. Since October 2025, I’ve also been building my own products, including a photo gallery where wedding guests can find their pictures with a selfie.</p>
             <div className="skills-matrix">
               {[
                 {
@@ -304,9 +347,9 @@ export default function Portfolio() {
             </div>
             <div className="contact-heading">
               <h2>
-                Have something
+                Let’s talk
                 <br />
-                in <em>mind?</em>
+                about <em>work.</em>
               </h2>
               <span className="contact-arrow" aria-hidden="true">
                 ↗
@@ -316,9 +359,7 @@ export default function Portfolio() {
             <div className="contact-bottom">
               <div className="contact-prompt">
                 <p className="contact-lead">
-                  Let’s talk about a role, a product,
-                  <br />
-                  or an ambitious idea worth building.
+                  I’m looking for full-stack developer roles. If you’re hiring or have a project in mind, I’d love to hear from you.
                 </p>
 
                 <div className="contact-actions-grid">
@@ -381,12 +422,14 @@ export default function Portfolio() {
                     <a
                       className="social-link"
                       href={contact.resume}
-                      target="_blank"
-                      rel="noreferrer"
+                      download="Maneesh-Ettela-Resume.pdf"
                     >
-                      Résumé
+                      Download résumé
                     </a>
                   )}
+                  <a className="social-link" href={contact.portfolio} download="Maneesh-Ettela-Portfolio.pdf">
+                    Download portfolio
+                  </a>
                 </div>
               )}
             </div>
@@ -472,10 +515,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                 </div>
                 <div className="note-card">
                   <h3>My contribution</h3>
-                  <p>
-                    {project.role ||
-                      'Awaiting confirmation: personal responsibilities, implementation scope, and individual contributions.'}
-                  </p>
+                  <p>{project.role}</p>
                 </div>
               </div>
             </section>
@@ -555,25 +595,15 @@ export function ProjectDetail({ project }: { project: Project }) {
               <div className="engineering-grid">
                 <div className="eng-card">
                   <h3>Technology</h3>
-                  <p>
-                    {project.technologies.length
-                      ? project.technologies.join(' · ')
-                      : 'Awaiting confirmation: project-specific stack, architecture, and external services.'}
-                  </p>
+                  <p>{project.technologies.join(' · ')}</p>
                 </div>
                 <div className="eng-card">
                   <h3>Challenges & decisions</h3>
-                  <p>
-                    {project.decisions ||
-                      'Awaiting confirmation: technical constraints, trade-offs considered, and the rationale behind implementation choices.'}
-                  </p>
+                  <p>{project.decisions}</p>
                 </div>
                 <div className="eng-card">
                   <h3>Results & learnings</h3>
-                  <p>
-                    {project.results ||
-                      'Results will be documented when supporting evidence is confirmed. No speculative outcome claims are made.'}
-                  </p>
+                  <p>{project.results}</p>
                 </div>
               </div>
 

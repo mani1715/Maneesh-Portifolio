@@ -9,6 +9,7 @@ const assets = new Set([
   '/favicon.svg',
   contact.portrait,
   contact.resume,
+  contact.portfolio,
   ...projects.flatMap(project => project.screenshots.map(shot => shot.src)),
 ]);
 const routes = ['index.html', '404.html', ...projects.map(p => `work/${p.slug}/index.html`)];

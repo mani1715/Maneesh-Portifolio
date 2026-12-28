@@ -420,9 +420,11 @@ a:focus-visible, button:focus-visible {
   padding-right: .09em;
   padding-bottom: .035em;
 }
-.hero .eyebrow { font-size: 13px; letter-spacing: .16em; color: var(--text-secondary); }
+.hero .eyebrow { font-size: 12px; letter-spacing: .12em; color: var(--text-secondary); }
 .hero .dot { box-shadow: 0 0 0 5px #bb9bff1e, 0 0 20px #bf9fff77; }
 .intro { max-width: 430px; color: var(--text-body); text-wrap: pretty; }
+.hero-education { margin-top: 10px; font-size: 14px; color: var(--text-muted); }
+.hero-education span { color: var(--violet); padding-inline: 4px; }
 .primary-button { min-height: 50px; }
 .hero .actions { gap: 32px; margin-top: 30px; }
 .hero .text-link { border-bottom: 1px solid var(--line-strong); }
@@ -618,6 +620,26 @@ a:focus-visible, button:focus-visible {
 .hero-location { color: var(--text-muted); font-size: 14px; }
 .stack-label { text-transform: uppercase; font-size: 12px; }
 .stack-pills span { font-size: 14px; }
+
+.experience {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: clamp(24px, 6vw, 80px);
+  padding-block: 68px;
+  border-block: 1px solid var(--line);
+}
+.experience-heading h2 { font-size: clamp(36px, 4vw, 58px); letter-spacing: -.05em; }
+.experience-heading h2 span, .experience-heading svg { color: var(--violet); }
+.experience-heading .text-link { margin-top: 14px; border-bottom: 1px solid var(--line-strong); }
+.experience-history article + article { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 26px; }
+.experience-title { display: flex; gap: 6px 20px; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
+.experience-title h3 { font-size: clamp(20px, 1.7vw, 24px); letter-spacing: -.035em; line-height: 1.25; }
+.experience-title span { color: var(--violet); font-size: 14px; font-weight: 500; }
+.experience-history p { max-width: 65ch; color: var(--text-body); margin-top: 12px; text-wrap: pretty; }
+.experience-history a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--violet); text-underline-offset: 4px; }
+.experience-history a:hover { color: var(--violet); }
+.project-tools { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 14px; color: var(--text-muted); font-size: 13px; font-weight: 500; }
+.project-tools li { border-left: 2px solid var(--violet); padding-left: 7px; line-height: 1.3; }
 /* Work Section */
 .work-section {
   padding: 90px 0 50px;
@@ -983,6 +1005,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .contact-lead {
+  max-width: 58ch;
   font-size: 18px;
   color: var(--text-secondary);
   line-height: 1.6;
@@ -1615,6 +1638,9 @@ a:focus-visible, button:focus-visible {
   .hero-copy { min-width:0; }
   .hero .actions { gap: 18px; }
   .hero .intro { font-size: 17px; }
+  .hero .eyebrow { font-size: 11px; letter-spacing: .09em; }
+  .hero .primary-button { padding-inline: 14px; }
+  .hero .actions { flex-wrap: wrap; gap: 8px 16px; }
   .hero-stage { aspect-ratio: 1.18; }
   .deck-phone { top:43%; }
   .deck-controls { gap: 12px; }
@@ -1695,7 +1721,11 @@ a:focus-visible, button:focus-visible {
 
 
   .hero { gap: 39px; }
-  .hero .eyebrow { font-size: 12px; }
+  .hero .eyebrow { font-size: clamp(10px, 2.9vw, 12px); }
+  .experience { grid-template-columns: 1fr; padding-block: 44px; gap: 30px; }
+  .experience-heading .text-link { margin-top: 6px; }
+  .experience-history p { font-size: 15px; }
+  .work-section { padding-top: 56px; }
   .hero h1 { font-size: clamp(60px, 18vw, 94px); margin-block: 19px; }
   .hero h1 span, .hero h1 em { display: block; }
   .hero .intro { max-width: 460px; font-size: 16px; line-height: 1.55; }
@@ -1778,7 +1808,7 @@ a:focus-visible, button:focus-visible {
   }
 
   .social-link {
-    flex: 1;
+    flex: 1 1 155px;
     text-align: center;
   }
 
@@ -1958,9 +1988,15 @@ a:focus-visible, button:focus-visible {
   .project-meta h3 { font-size: clamp(24px, 7vw, 30px); }
   .project-card { margin-bottom: 54px; }
 }
+@media (max-width: 540px) {
+  .experience-title { flex-direction: column; }
+  .project-tools { gap: 8px 12px; }
+}
 @media (max-width: 370px) {
   .hero .actions { gap: 14px; }
   .hero .primary-button { padding-inline: 12px; }
+  .hero .actions a { font-size: 13px; gap: 6px; }
+  .hero-education { font-size: 13px; }
   .deck-controls { gap: 6px; }
   .deck-caption { gap: 6px; font-size: 13px; }
   .deck-caption a { width: 122px; }

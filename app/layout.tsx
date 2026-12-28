@@ -6,7 +6,7 @@ import { contact } from '@/lib/portfolio-data';
 
 export const metadata: Metadata = {
   title: `${contact.name} — ${contact.role}`,
-  description: 'Full-stack developer building client websites and digital products with React, TypeScript, Tailwind CSS, Python, FastAPI, and PostgreSQL.',
+  description: 'Maneesh Ettela is a full-stack developer in Guntur, India. Explore five projects including an online store, a client portal and AI-powered event photo search.',
   icons: { icon: '/favicon.svg' }
 };
 
